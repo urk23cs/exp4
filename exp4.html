@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Website with Login</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        background-color: rgb(102, 89, 89);
+    }
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px 0;
+        z-index: 1000;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+    nav ul li {
+        margin: 0 20px;
+    }
+    nav ul li a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: bold;
+        font-size: 18px;
+        transition: color 0.3s;
+    }
+    nav ul li a:hover {
+        color: #ffd700;
+    }
+    section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        background-size: cover;
+        background-position: center;
+    }
+    h1 {
+        font-size: 48px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+    }
+    p {
+        font-size: 20px;
+        max-width: 800px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    }
+    .content-image {
+        width: 250px;
+        height: 250px;
+        border-radius: 15px;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-top: 20px;
+        background: #ffd700;
+        color: #000;
+        font-weight: bold;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: background 0.3s;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: #ff9900;
+    }
+
+    /* Modal Styling */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background: rgba(34, 34, 34, 0.95);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        width: 350px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.9);
+    }
+    .modal-content h2 {
+        margin-bottom: 20px;
+        color: #ffd700;
+    }
+    .modal-content label {
+        display: block;
+        text-align: left;
+        color: #ffd700;
+        font-weight: bold;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #fff;
+        font-size: 14px;
+    }
+    .modal-content .checkbox-container {
+        text-align: left;
+        margin: 10px 0;
+    }
+    .modal-content .checkbox-container label {
+        color: #fff;
+        font-size: 14px;
+        font-weight: normal;
+    }
+    .modal-content button {
+        background: #ffd700;
+        border: none;
+        padding: 12px 20px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 25px;
+        margin-top: 15px;
+        width: 100%;
+        transition: background 0.3s;
+    }
+    .modal-content button:hover {
+        background: #ff9900;
+    }
+    .modal-content p {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #ccc;
+    }
+    .modal-content p a {
+        color: #ffd700;
+        text-decoration: none;
+    }
+    .modal-content p a:hover {
+        text-decoration: underline;
+    }
+    .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        cursor: pointer;
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');">
+    <h1>Welcome to My Resume Website</h1>
+    <p>Hi! I'm a passionate web developer with a love for clean design, modern technologies, and creating user-friendly experiences.</p>
+    <img src="ex4 img2.png" alt="Profile" class="content-image">
+    <div>
+        <a href="#about" class="btn">Learn More About Me</a>
+        <span class="btn" onclick="openModal()">Login</span>
+    </div>
+</section>
+
+<section id="about" style="background-image: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');">
+    <h1>About Me</h1>
+    <p>I am a computer science student with expertise in Java, Python, and web development. My focus is on crafting scalable, efficient, and visually stunning applications.</p>
+    <img src="ex4 img1.jfif" alt="About" class="content-image">
+    <p>Outside of coding, I enjoy photography, reading, and exploring new technologies that help shape the future of digital experiences.</p>
+</section>
+
+<section id="skills" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984');">
+    <h1>My Skills</h1>
+    <p>Here are some of the tools and technologies I work with:</p>
+    <p><strong>Languages:</strong> Java, Python, JavaScript, HTML, CSS</p>
+    <p><strong>Frameworks:</strong> React, Node.js, Bootstrap</p>
+    <p><strong>Databases:</strong> MySQL, MongoDB</p>
+    <img src="ex4 img3.webp" alt="Skills" class="content-image">
+</section>
+
+<section id="projects" style="background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');">
+    <h1>Projects</h1>
+    <p>Some of my key projects include:</p>
+    <p>✔ Grocery Store Management System using Java and MySQL</p>
+    <p>✔ IoT-enabled microbial growth monitoring system</p>
+    <p>✔ Responsive Resume Website using HTML, CSS, and JavaScript</p>
+    <img src="ex4 img4.png" alt="Projects" class="content-image">
+</section>
+
+<section id="contact" style="background-image: url('https://images.unsplash.com/photo-1521791055366-0d553872125f');">
+    <h1>Contact Me</h1>
+    <p>Email: example@email.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>LinkedIn: <a href="#" style="color:yellow;">linkedin.com/in/myprofile</a></p>
+    <p>GitHub: <a href="#" style="color:yellow;">github.com/myprofile</a></p>
+    <img src="ex4 img5.png" alt="Contact" class="content-image">
+</section>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="close" onclick="closeModal()">&times;</div>
+    <div class="modal-content">
+        <h2>Login to Continue</h2>
+        
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+        
+        <div class="checkbox-container">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember Me</label>
+        </div>
+        
+        <button>Login</button>
+        <p>Don't have an account? <a href="#">Sign Up</a></p>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById("loginModal").style.display = "flex";
+    }
+    function closeModal() {
+        document.getElementById("loginModal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
